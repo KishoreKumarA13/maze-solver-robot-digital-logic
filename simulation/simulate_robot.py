@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Maze Solver Robot - Combinational Logic Simulator & Testbench
+Obstacle-Avoidance Robot - Combinational Logic Simulator & Testbench
 ============================================================
 Course: EI23402 / EI5402 Digital System Design Lab
 Institution: Madras Institute of Technology Campus, Anna University
 
 This script verifies and simulates the pure combinational logic (Boolean NOT gates)
-used to steer a 2-wheel differential drive maze-solving robot without a microcontroller.
+used to steer a 2-wheel differential-drive robot without a microcontroller.
 
 Logic Equations:
   Rf = NOT(F)  = F'   (Right Motor Forward)
@@ -48,8 +48,8 @@ def evaluate_logic(front_sensor: int, right_sensor: int):
         action = "Turn Right"
         desc = "Right motor reverse, Left motor forward. Sharp right turn into opening."
     elif (Rf, Rb, Lf, Lb) == (0, 1, 0, 0):
-        action = "Move Backward & Left"
-        desc = "Right motor reverse, Left motor stopped. Backs up & rotates left out of corner."
+        action = "Right Motor Reverse; Left Motor Stopped (Turn Right)"
+        desc = "Right motor reverses while the left motor is stopped; assuming the documented motor orientation, the robot turns right. Verify on the assembled robot."
     else:
         action = "Unknown / Undefined"
         desc = "State outside standard truth table."
@@ -69,7 +69,7 @@ def evaluate_logic(front_sensor: int, right_sensor: int):
 
 def print_truth_table():
     print("=" * 78)
-    print("         MAZE SOLVER ROBOT - COMBINATIONAL LOGIC TRUTH TABLE")
+    print("         OBSTACLE-AVOIDANCE ROBOT - COMBINATIONAL LOGIC TRUTH TABLE")
     print("=" * 78)
     print(f"{'Front (F)':^10} | {'Right (R)':^10} | {'F_not':^5} | {'R_not':^5} | {'Rf':^4} | {'Rb':^4} | {'Lf':^4} | {'Lb':^4} | {'Robot Action':^20}")
     print("-" * 78)
@@ -114,21 +114,21 @@ def interactive_mode():
         except ValueError:
             print("[!] Invalid integer. Enter 0, 1, or 'q'.")
 
-def run_maze_simulation():
+def run_obstacle_response_simulation():
     """
-    Demonstrates the robot traversing a sample track with step-by-step logic.
+    Demonstrates step-by-step responses to a sample sequence of sensor readings.
     """
     print("\n" + "=" * 70)
-    print("       STEP-BY-STEP MAZE TRAVERSAL SIMULATION TEST SCENARIO")
+    print("       STEP-BY-STEP OBSTACLE-RESPONSE SIMULATION SCENARIO")
     print("=" * 70)
     
     scenario = [
         ("Robot enters long clear corridor", 0, 0),
         ("Robot gets too close to right wall", 0, 1),
         ("Path straightened out, corridor clear", 0, 0),
-        ("Dead end / T-junction obstacle directly in front", 1, 0),
-        ("Robot corners into a tight dead corner (Front + Right blocked)", 1, 1),
-        ("After backing up and pivoting left, front is clear again", 0, 0),
+        ("Obstacle directly ahead; right side clear", 1, 0),
+        ("Front and right are blocked", 1, 1),
+        ("After the robot's response, front is clear again", 0, 0),
     ]
     
     for idx, (desc, f, r) in enumerate(scenario, start=1):
@@ -143,7 +143,7 @@ def run_maze_simulation():
 
 def main():
     print_truth_table()
-    run_maze_simulation()
+    run_obstacle_response_simulation()
     
     if len(sys.argv) > 1 and sys.argv[1] == "--interactive":
         interactive_mode()
