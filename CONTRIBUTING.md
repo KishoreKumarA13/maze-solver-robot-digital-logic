@@ -1,4 +1,4 @@
-# Contributing to Maze Solver Robot using Digital Systems
+# Contributing to the Digital-Logic Obstacle-Avoidance Robot
 
 Thank you for your interest in contributing to this project!
 
