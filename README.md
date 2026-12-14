@@ -8,7 +8,7 @@
 [![Institution](https://img.shields.io/badge/MIT%20Campus-Anna%20University-crimson.svg)](https://www.annauniv.edu/)
 [![Simulation](https://img.shields.io/badge/Simulation-Python%203-green.svg)](simulation/simulate_robot.py)
 
->> A two-sensor obstacle-avoidance robot controlled by combinational logic (7404 NOT gates and an L293D motor driver), with no microcontroller.
+> A two-sensor obstacle-avoidance robot controlled by combinational logic (7404 NOT gates and an L293D motor driver), with no microcontroller.
 
 ---
 
@@ -130,7 +130,7 @@ A standalone Python testbench is included to verify the combinational truth tabl
 
 ### Running the Simulator:
 ```bash
-# Run the automated truth table check and maze simulation
+# Run the truth table and obstacle-response simulation
 python simulation/simulate_robot.py
 
 # Run interactive sensor input mode
