@@ -1,19 +1,20 @@
-# 🤖 Autonomous Maze Solver Robot using Digital Systems
+# 🤖 Maze-Navigating Robot Using Pure Digital Logic (No Microcontroller)
+
+**Project date:** April 2025  
+**Course:** Digital System Design Laboratory (EI23402 / EI5402)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Hardware](https://img.shields.io/badge/Hardware-Pure%20Digital%20Logic-blue.svg)](#hardware-specifications)
 [![Institution](https://img.shields.io/badge/MIT%20Campus-Anna%20University-crimson.svg)](https://www.annauniv.edu/)
 [![Simulation](https://img.shields.io/badge/Simulation-Python%203-green.svg)](simulation/simulate_robot.py)
 
-> **A Microcontroller-Free Autonomous Maze Solving Robot Powered Entirely by Combinational Digital Logic (NOT Gates & L293D Motor Driver).**
+>> A two-sensor obstacle-avoidance robot controlled by combinational logic (7404 NOT gates and an L293D motor driver), with no microcontroller.
 
 ---
 
 ## 📌 Overview
 
-Traditional autonomous maze-solving robots rely on microcontrollers (such as Arduino, ESP32, or STM32) running procedural code. This project demonstrates how **pure combinational digital logic** can accomplish autonomous maze navigation using just **two digital IR obstacle sensors**, a **7404 Hex Inverter IC (NOT gates)**, and an **L293D dual H-Bridge motor driver**.
-
-By leveraging Boolean algebra and digital switching circuits, the robot evaluates real-time obstacle presence in microseconds without firmware overhead, CPU cycles, or software bugs.
+This project demonstrates reactive obstacle avoidance using **two digital IR sensors**, a **7404 Hex Inverter IC**, and an **L293D dual H-Bridge motor driver**. The combinational logic maps front and right sensor readings directly to motor-driver inputs. It does not map or remember the maze, so it should be understood as a small obstacle-avoidance robot rather than a general maze-solving algorithm.
 
 ---
 
@@ -25,8 +26,8 @@ By leveraging Boolean algebra and digital switching circuits, the robot evaluate
 </div>
 
 <div align="center">
-  <img src="hardware/circuit_diagram.png" alt="Circuit Schematic" width="650" />
-  <p><em>Figure 2: Complete Circuit Schematic (7404 Inverter IC + L293D Driver + IR Sensors).</em></p>
+  <img src="hardware/circuit_diagram.png" alt="Circuit diagram showing front sensor F, right sensor R, their inverted outputs F' and R', and the motor-driver connections" width="650" />
+  <p><em>Figure 2: Circuit wiring diagram (7404 inverter, L293D driver, and IR sensor connections).</em></p>
 </div>
 
 ---
@@ -89,7 +90,19 @@ graph LR
 | **0** | **0** | `1` | `1` | **1** | **0** | **1** | **0** | 🟢 **Move Forward** (Corridor clear) |
 | **0** | **1** | `1` | `0` | **1** | **0** | **0** | **0** | 🟡 **Slight Left Turn** (Steer away from right wall) |
 | **1** | **0** | `0` | `1` | **0** | **1** | **1** | **0** | 🔵 **Turn Right** (Wall ahead, pivot into free right opening) |
-| **1** | **1** | `0` | `0` | **0** | **1** | **0** | **0** | 🔴 **Move Backward & Pivot Left** (Dead corner escape) |
+| **1** | **1** | `0` | `0` | **0** | **1** | **0** | **0** | 🔴 **Right motor reverses; left motor stops** (robot turns right, assuming the motor orientations shown) |
+
+The direction labels assume each motor's forward input moves its wheel forward. Confirm the physical turn direction on the assembled robot, since swapped motor leads or motor orientation can reverse it.
+
+---
+
+## Limitations & Future Work
+
+- The controller has only front and right obstacle sensors; it cannot sense the full surroundings.
+- It has no memory or map and does not detect visited locations, so it cannot guarantee finding an exit or handling loops.
+- The truth table provides reactive obstacle avoidance, not a complete maze-solving algorithm.
+- A future version could add more sensors and use a microcontroller with mapping or a flood-fill algorithm.
+
 
 ---
 
@@ -113,7 +126,7 @@ For full pin connections and wiring schematics, see [docs/PIN_MAPPING.md](docs/P
 
 ## 💻 Virtual Simulation & Testbench
 
-A standalone Python testbench is included to verify the combinational truth table and step through virtual maze navigation scenarios.
+A standalone Python testbench is included to verify the combinational truth table and step through a sample obstacle-response scenario.
 
 ### Running the Simulator:
 ```bash
@@ -136,11 +149,10 @@ maze-solver-robot-digital-logic/
 │   └── PIN_MAPPING.md                     # Complete IC Pinout & Wiring Manual
 │
 ├── hardware/                              # Circuit schematics
-│   └── circuit_diagram.png                # High-resolution Circuit Diagram
+│   └── circuit_diagram.png                # Circuit diagram
 │
 ├── media/                                 # Prototype photographs & media
-│   ├── hardware_setup.png                 # Real hardware setup photo
-│   └── circuit_diagram.png                # Reference schematic diagram
+│   └── hardware_setup.png                 # Real hardware setup photo
 │
 ├── simulation/                            # Simulation & verification
 │   └── simulate_robot.py                  # Python logic simulator & testbench
@@ -155,8 +167,8 @@ maze-solver-robot-digital-logic/
 
 ## ⚡ Key Highlights & Advantages
 
-- ⚡ **Zero Latency**: Nanosecond-level gate propagation delays ($t_{pd} \approx 10\text{ns}$) for instantaneous reaction.
-- 📉 **No Firmware / No Bugs**: Eliminates code compilation, memory leaks, and microcontroller crashing.
+- ⚡ **Fast logic response**: Gate propagation delay is approximately 10 ns; total robot response also depends on the sensors, driver, and motor mechanics.
+- 📉 **No firmware to debug**: The control behavior is set by hardware logic, which still needs correct wiring and testing.
 - 💡 **Educational Value**: A practical real-world demonstration of Boolean algebra and combinational digital logic design.
 - 🔋 **Low Cost**: Built entirely using affordable, off-the-shelf discrete ICs.
 
@@ -166,8 +178,8 @@ maze-solver-robot-digital-logic/
 
 This project was developed as part of the **Digital System Design Laboratory** course (**EI23402 / EI5402**):
 
-* **Kishore Kumar A** (Reg No: `2023505018`)
-* **Dravid Anand D** (Reg No: `2023505021`)
+* **Kishore Kumar A**
+* **Dravid Anand D**
 
 **Project Supervisor:**  
 **Dr. C. Shanthi**, Professor,  
