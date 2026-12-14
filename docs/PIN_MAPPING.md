@@ -1,6 +1,6 @@
 # Hardware Pinout and Wiring Guide
 
-This guide details the exact electrical connections for the **Maze Solver Robot using Digital Systems** without a microcontroller.
+This guide details the electrical connections for the **digital-logic obstacle-avoidance robot** without a microcontroller.
 
 ---
 
@@ -67,7 +67,9 @@ This guide details the exact electrical connections for the **Maze Solver Robot 
 | **0** | **0** | 1 | 1 | **1** | **0** | **1** | **0** | Forward | Forward | **Move Forward** (Corridor clear) |
 | **0** | **1** | 1 | 0 | **1** | **0** | **0** | **0** | Forward | STOP | **Slight Left Turn** (Avoid right wall) |
 | **1** | **0** | 0 | 1 | **0** | **1** | **1** | **0** | Reverse | Forward | **Turn Right** (Front wall detected) |
-| **1** | **1** | 0 | 0 | **0** | **1** | **0** | **0** | Reverse | STOP | **Move Backward & Pivot Left** (Corner escape) |
+| **1** | **1** | 0 | 0 | **0** | **1** | **0** | **0** | Reverse | STOP | **Right motor reverses; left motor stops (turn right, assuming documented motor orientation)** |
+
+The movement direction depends on motor wiring and mounting; verify the physical turn direction on the assembled robot.
 
 ---
 
